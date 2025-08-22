@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SEO Meta Tags -->
+  <meta name="description" content="متجر شحن شدات ببجي وبطاقات ألعاب أخرى بأسعار مميزة. اشحن شدات PUBG Mobile، فري فاير، وكوينز FIFA بكل سهولة وأمان.">
+  <meta name="keywords" content="شحن شدات, شدات ببجي, PUBG Mobile UC, فري فاير, FIFA كوينز, بطاقات ألعاب, متجر ألعاب, Game Store">
+  <meta name="author" content="اسم متجرك">
+
+  <!-- Open Graph for Social Media -->
+  <meta property="og:title" content="متجر شحن شدات ببجي وبطاقات ألعاب">
+  <meta property="og:description" content="اشحن شدات PUBG Mobile وفري فاير وكوينز FIFA بسهولة وأمان.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://username.github.io/reponame/">
+  <meta property="og:image" content="https://username.github.io/reponame/logo.png">
+<title>EBX GAME STORE - Ultra Advanced</title>
+<link href="https://fonts.cdnfonts.com/css/burbank-big-condensed-black" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<style>
+:root { --neon-color: #00cfff; }
+
+/* ---------- BACKGROUND ---------- */
+body {
+    margin:0; padding:0;
+    font-family:'Burbank Big Condensed Black', sans-serif;
+    color:#00cfff;
+    text-align:center;
+    overflow-x:hidden;
+    background: #001022 url('destiny-2-year-of-3840x2160-23522.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    
+}
+#bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('your-image.jpg') no-repeat center center;
+    background-size: cover;
+    z-index: -2; /* يخليها ورا كل حاجة */
+}
+
+#stars, #stars2 {position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;}
+#stars{background-image: radial-gradient(white, rgba(255,255,255,0) 1px); animation:moveStars 100s linear infinite;}
+#stars2{background-image: radial-gradient(white, rgba(255,255,255,0) 2px); animation:moveStars 200s linear infinite;}
+@keyframes moveStars{0%{background-position:0 0;}100%{background-position:-3000px 1500px;}}
+
+/* ---------- HEADER ---------- */
+header{
+    font-size:32px; font-weight:bold;
+    color:var(--neon-color);
+    text-shadow:0 0 20px var(--neon-color), 0 0 40px rgba(0,207,255,0.5);
+    padding:20px;
+}
+
+/* ---------- GAME SELECTION ---------- */
+#gameSelect{
+    display:flex; justify-content:center; gap:15px; margin:20px 0; flex-wrap:wrap;
+}
+.game-box{
+    background: rgba(0,207,255,0.1);
+    backdrop-filter: blur(6px);
+    border-radius:16px; padding:12px 20px;
+    font-size:16px; font-weight:bold; cursor:pointer;
+    color:var(--neon-color); transition:0.3s, box-shadow 0.5s;
+}
+.game-box:hover{ 
+    transform:scale(1.1); 
+    background: rgba(0,207,255,0.25);
+    box-shadow:0 0 25px rgba(0,207,255,0.7);
+}
+.game-box.selected{ 
+    background: rgba(0,207,255,0.3); 
+    box-shadow:0 0 50px rgba(0,207,255,0.9), 0 0 80px rgba(0,207,255,0.5);
+}
+.game-box.selected-glow {animation:glowPulse 1.5s infinite alternate;}
+@keyframes glowPulse{
+    from{ box-shadow:0 0 30px rgba(0,207,255,0.7),0 0 60px rgba(0,207,255,0.3);}
+    to{ box-shadow:0 0 60px rgba(0,207,255,0.9),0 0 120px rgba(0,207,255,0.5);}
+}
+
+/* Order Confirmation Modal */
+#orderModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(3px);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+#orderModal .modal-content {
+  background: #0f0f0f;
+  color: #fff;
+  border: 2px solid #00f5ff;
+  border-radius: 20px;
+  padding: 20px 30px;
+  text-align: center;
+  box-shadow: 0 0 20px #00f5ff;
+  animation: fadeIn 0.4s ease-in-out;
+}
+#orderModal button {
+  margin-top: 15px;
+  background: #00f5ff;
+  border: none;
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+#orderModal button:hover {
+  background: #00c3cc;
+}
+
+
+/* ---------- PRICE CARDS ---------- */
+.price-card{
+    background: rgba(0,207,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius:16px; padding:15px; margin:10px auto;
+    max-width:260px; cursor:pointer;
+    transition: transform 0.3s, box-shadow 0.5s, background 0.3s;
+    box-shadow:0 0 10px rgba(0,207,255,0.3);
+    position:relative;
+    color:#fff;
+    opacity:0; animation:fadeIn 0.8s forwards;
+}
+.price-card:hover{
+    transform:scale(1.08);
+    background: rgba(0,207,255,0.15);
+    box-shadow:0 0 40px rgba(0,207,255,0.8);
+}
+.price-card.selected{
+    outline:3px solid rgba(0,207,255,0.7);
+    box-shadow:0 0 60px rgba(0,207,255,0.9);
+    background: rgba(0,207,255,0.15);
+}
+.check-badge{
+    position:absolute; left:12px; top:12px;
+    background: rgba(0,207,255,0.15);
+    color:var(--neon-color);
+    border-radius:8px; padding:5px 10px;
+    font-size:14px; display:none; align-items:center;
+}
+.price-card.selected .check-badge{display:flex;}
+
+/* ---------- INPUT ---------- */
+input#playerID{
+    width:90%; padding:12px; border-radius:12px;
+    border:2px solid var(--neon-color); margin-top:15px; font-size:16px;
+    background: rgba(0,0,0,0.3); color:#00cfff; text-align:center;
+    backdrop-filter: blur(5px);
+    transition:0.3s;
+}
+input#playerID::placeholder{color:rgba(0,207,255,0.5);}
+input#playerID:focus{
+    box-shadow:0 0 20px var(--neon-color),0 0 40px rgba(0,207,255,0.5);
+    background:rgba(0,0,0,0.5); outline:none;
+}
+
+/* ---------- BUTTON ---------- */
+button{
+    background:var(--neon-color); color:#001022; border:none;
+    padding:10px 20px; font-size:16px; border-radius:12px;
+    margin-top:15px; cursor:pointer; transition:0.3s, box-shadow 0.5s;
+    box-shadow:0 0 12px rgba(0,207,255,0.6),0 4px 15px rgba(0,207,255,0.3);
+}
+button:hover{
+    background:#00bcd4;
+    box-shadow:0 0 40px rgba(0,207,255,0.9),0 4px 20px rgba(0,207,255,0.5);
+}
+
+/* ---------- LUDO OPTIONS ---------- */
+#ludoOptions {display:none; flex-direction:row; gap:25px; margin-top:25px; justify-content:center; opacity:0; animation:fadeIn 1s forwards;}
+#ludoOptions .game-box{padding:20px 40px; font-size:18px; max-width:180px; box-shadow:0 0 20px rgba(0,207,255,0.5); transition:0.3s, transform 0.5s, box-shadow 0.5s;}
+#ludoOptions .game-box:hover{transform:scale(1.12); box-shadow:0 0 60px rgba(0,207,255,0.9);}
+
+/* ---------- CONTACT BOX ---------- */
+.contact-box{
+    background: rgba(0,207,255,0.1);
+    backdrop-filter: blur(8px);
+    border:2px solid var(--neon-color);
+    border-radius:16px; padding:12px; margin:10px auto;
+    max-width:260px; cursor:pointer; transition:0.3s, box-shadow 0.5s;
+    box-shadow:0 0 20px rgba(0,207,255,0.5);
+    color:white;
+}
+.contact-box:hover{transform:scale(1.05); box-shadow:0 0 50px rgba(0,207,255,0.9);}
+.contact-number{font-size:14px;}
+/* Support Icon */
+#supportIcon {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: #00cfff;
+    color: #001022;
+    font-size: 26px;
+    border-radius: 50%;
+    width: 55px; height: 55px;
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0,207,255,0.8);
+    transition: 0.3s;
+    z-index: 3000;
+}
+#supportIcon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(0,207,255,1);
+}
+
+/* Support Box */
+#supportBox {
+    position: fixed;
+    bottom: 85px; right: 20px;
+    background: rgba(0,0,0,0.85);
+    border: 2px solid #00cfff;
+    border-radius: 15px;
+    padding: 15px;
+    width: 220px;
+    display: none;
+    box-shadow: 0 0 25px rgba(0,207,255,0.7);
+    color: white;
+    text-align: center;
+    z-index: 3000;
+}
+#supportBox h4 {
+    margin: 0 0 10px;
+    color: #00cfff;
+    font-size: 16px;
+}
+
+/* ---------- FOOTER ---------- */
+footer{margin-top:30px; padding:15px; font-size:14px; text-align:center; color:white; background:rgba(0,0,0,0.25); backdrop-filter:blur(6px);}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="stars2"></div>
+<div id="bg"></div>
+
+<header>EBX GAME STORE</header>
+
+<!-- GAME SELECTION --> 
+<div id="gameSelect"> 
+  <div class="game-box" id="PUBGBox" onclick="selectGame('PUBG')">PUBG</div> 
+  <div class="game-box" id="FFBox" onclick="selectGame('Free Fire')">Free Fire</div> 
+  <div class="game-box" id="CODBox" onclick="selectGame('COD')">Call of Duty</div> 
+  <div class="game-box" id="ArenaBox" onclick="selectGame('Arena Breakout')">Arena Breakout</div> 
+  <div class="game-box" id="LudoBox" onclick="showLudoOptions()">Ludo</div> 
+</div> 
+
+<!-- audio -->
+<audio id="bgMusic" autoplay loop>
+  <source src="PS5 Startup.mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+<!-- Ludo Options --> 
+<div id="ludoOptions"> 
+  <div class="game-box" onclick="selectLudoType('Gold')">Gold</div> 
+  <div class="game-box" onclick="selectLudoType('Diamonds')">Diamonds</div> 
+</div> 
+
+<!-- PRICE CONTAINER --> 
+<div class="container" id="priceContainer"> 
+  <h3>Select your package</h3> 
+  <div id="priceCards"></div> 
+  <input type="text" id="playerID" placeholder="Enter your ID here"> 
+  <button onclick="prepareOrder()">Confirm Order</button>
+
+  <div id="checkingWrap" style="display:none; flex-direction:column; align-items:center; margin-top:10px;">
+    <div class="checking-circle" style="width:50px; height:50px; border:5px solid rgba(0,207,255,0.2); border-top:5px solid var(--neon-color); border-radius:50%; animation:spin 1s linear infinite;"></div>
+    <div id="checkingText" style="color:var(--neon-color); font-weight:bold; margin-top:5px; font-size:14px;">Checking ID</div>
+  </div>
+
+  <div id="whatsappNumbers" style="display:none;">
+  <div class="contact-title">📱 Select a number to continue:</div>
+  <div class="contact-box" onclick="sendToWhatsApp('+201004167961')">
+      <div class="contact-number">+201004167961</div>
+  </div>
+  <div class="contact-box" onclick="sendToWhatsApp('+201029909720')">
+      <div class="contact-number">+201029909720</div>
+  </div>
+</div>
+
+</div> 
+<!-- Support Icon -->
+<div id="supportIcon" onclick="toggleSupportBox()">🤖</div>
+
+<!-- Support Box -->
+<div id="supportBox">
+  <h4>💬 للاستفسار</h4>
+  <div class="contact-box" onclick="sendToWhatsApp('+201004167961')">
+      +201004167961
+  </div>
+  <div class="contact-box" onclick="sendToWhatsApp('+201029909720')">
+      +201029909720
+  </div>
+</div>
+
+<footer>
+    <small>Made by ahmed mamdouh</small><br>
+    <small>contact 01014768575</small>
+</footer>
+
+<script>
+// Global
+let selectedGame='Free Fire', selectedUC='', selectedPrice='';
+
+// audio 
+document.addEventListener("click", function(){
+  const music = document.getElementById("bgMusic");
+  if(music.paused){
+    music.play();
+  }
+}, {once:true});
+
+// Prices
+const freeFirePrices=[{uc:100,price:52.92},{uc:210,price:105.84},{uc:530,price:264.60},{uc:1080,price:529.20},{uc:2200,price:1058.40}];
+const pubgPrices=[
+  {uc:60,price:47},
+  {uc:334,price:220},
+  {uc:678,price:440},
+  {uc:1845,price:1150},
+  {uc:3940,price:2250},
+  {uc:16560,price:8800},
+  {uc:24540,price:12900},
+  {uc:33120,price:17150}
+];
+const codPrices=[{uc:30,price:20},{uc:80,price:50},{uc:420,price:250},{uc:880,price:500},{uc:2400,price:1250},{uc:5000,price:2500},{uc:10800,price:5000},{uc:21600,price:9700},{uc:32400,price:14500},{uc:43200,price:19000},{uc:54000,price:23000}];
+const arenaPrices=[{amount:10000,price:4968.45},{amount:5000,price:2483.98},{amount:2500,price:1241.74},{amount:1000,price:496.4},{amount:500,price:247.95},{amount:100,price:49.19}];
+const ludoGoldPrices=[{amount:'68,500',price:113.47},{amount:'223,700',price:284.94},{amount:'1,463,320',price:569.75},{amount:'3,666,470',price:1424.97},{amount:'9,973,990',price:2849.95},{amount:'25,236,460',price:5699.97},{amount:'76,000,860',price:17099.94},{amount:'126,910,990',price:28499.85}];
+const ludoDiamondPrices=[{amount:'83',price:113.47},{amount:'2,320',price:284.94},{amount:'5,150',price:569.78},{amount:'13,580',price:1424.97},{amount:'27,640',price:2849.95},{amount:'55,800',price:5699.97},{amount:'168,860',price:17099.94},{amount:'283,460',price:28499.85}];
+
+// ID Lengths
+const gameIDLengths = {
+  'Free Fire': 10,
+  'PUBG': 10,
+  'COD': 8,
+  'Arena Breakout': 17,
+  'Ludo': 6
+};
+
+// Functions
+function renderPrices(arr,type){
+  const container=document.getElementById('priceCards'); container.innerHTML='';
+  arr.forEach(p=>{
+    const card=document.createElement('div'); card.className='price-card';
+    card.onclick=()=>selectUCCard(card,p.uc||p.amount,p.price);
+    card.innerHTML=`<div class="check-badge">✓ Selected</div><h2>${p.uc||p.amount} ${type}</h2><p>${p.price} EGP</p>`;
+    container.appendChild(card);
+  });
+}
+function selectUCCard(el,uc,price){
+  document.querySelectorAll('.price-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected'); 
+  selectedUC = uc; 
+  selectedPrice = price;
+}
+
+// اختيار اللعبة
+function selectGame(game){
+  selectedGame = game; 
+  selectedUC = ''; 
+  selectedPrice = '';
+  document.getElementById('playerID').value = '';
+  document.getElementById('playerID').setAttribute('maxlength', gameIDLengths[game]);
+  document.getElementById('playerID').setAttribute('placeholder', `أدخل ID ${game} هنا`);
+  document.querySelectorAll('.game-box').forEach(box=>box.classList.remove('selected','selected-glow'));
+  document.getElementById(game+'Box')?.classList.add('selected','selected-glow');
+  document.getElementById('priceCards').innerHTML = '';
+  document.getElementById('ludoOptions').style.display='none';
+  document.getElementById('whatsappNumbers').style.display='none';
+
+  if(game==='PUBG') renderPrices(pubgPrices,'UC');
+  else if(game==='Free Fire') renderPrices(freeFirePrices,'Diamonds');
+  else if(game==='COD') renderPrices(codPrices,'CP');
+  else if(game==='Arena Breakout') renderPrices(arenaPrices,'Bonds');
+  else if(game==='Ludo') showLudoOptions();
+}
+
+// خيارات Ludo
+function showLudoOptions(){
+  document.getElementById('ludoOptions').style.display='flex';
+  document.getElementById('priceCards').innerHTML='';
+}
+function selectLudoType(type){
+  renderPrices(type==='Gold'? ludoGoldPrices : ludoDiamondPrices,type);
+}
+
+// تأكيد الطلب
+function prepareOrder(){
+  const playerID = document.getElementById('playerID').value.trim();
+  if(!selectedUC || !selectedPrice){
+    alert('يرجى اختيار اللعبة والحزمة أولاً!');
+    return;
+  }
+  if(playerID===''){
+    alert('يرجى إدخال ID الخاص بك.');
+    return;
+  }
+
+  if(selectedGame === 'PUBG'){
+    const requiredLength = gameIDLengths[selectedGame];
+    if(playerID.length != requiredLength){
+        alert(`الـID للعبة ${selectedGame} يجب أن يكون ${requiredLength} رقم.`);
+        return;
+    }
+}
+
+
+  // عرض التحقق
+  const checkWrap = document.getElementById('checkingWrap');
+  checkWrap.style.display='flex';
+  setTimeout(()=>{
+    checkWrap.style.display='none';
+    alert(`تم تأكيد الطلب للعبة ${selectedGame}\nالحزمة: ${selectedUC}\nالسعر: ${selectedPrice} EGP`);
+    document.getElementById('whatsappNumbers').style.display='block';
+  },1500);
+}
+
+// إرسال الطلب عبر WhatsApp
+function sendToWhatsApp(number){
+  const text = encodeURIComponent(`مرحباً، أريد إتمام طلبي من EBX GAME STORE:\nاللعبة: ${selectedGame}\nالحزمة: ${selectedUC}\nالسعر: ${selectedPrice} EGP\nID: ${document.getElementById('playerID').value}`);
+  window.open(`https://wa.me/${number.replace(/\+/g,'')}?text=${text}`,'_blank');
+}
+function toggleSupportBox(){
+  const box = document.getElementById('supportBox');
+  box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+}
+
+// تهيئة اللعبة الافتراضية
+selectGame('PUBG');
+</script>
+</body>
+</html>
+
+
